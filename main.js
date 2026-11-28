@@ -80,19 +80,77 @@
   }
   document.querySelectorAll('[data-scramble]').forEach(bindScramble);
 
-  /* ---------- header invert + nav current ---------- */
+  /* ---------- HUD counter: 0 → 100% when the 002 section enters view ---------- */
+  var hudNum = document.getElementById('hudNum');
+  if (hudNum) {
+    var hudDone = false;
+    var hudTarget = document.querySelector('.p002');
+    function hudRun() {
+      if (hudDone) return;
+      hudDone = true;
+      if (reduced || !hasGsap) { hudNum.textContent = '100'; return; }
+      var o = { v: 0 };
+      gsap.to(o, {
+        v: 100, duration: 2, ease: 'power1.out',
+        onUpdate: function () { hudNum.textContent = String(Math.round(o.v)).padStart(2, '0'); },
+        onComplete: function () { hudNum.textContent = '100'; }
+      });
+    }
+    if ('IntersectionObserver' in window && hudTarget) {
+      var hudIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { hudRun(); hudIO.disconnect(); } });
+      }, { threshold: 0.35 });
+      hudIO.observe(hudTarget);
+    } else { hudRun(); }
+  }
+
+  /* ---------- header invert + nav current ----------
+     Geometry-based, not per-section ScrollTrigger toggles: the old scheme
+     failed two ways — (a) pinned panoramas' triggers fired in the wrong
+     order against the pin, leaving black text on dark photos; (b) the
+     footer's top can never reach the old 'top 70px' start line at max
+     scroll (footer bottom sits at the document end), so its trigger never
+     fired and black nav text vanished on the black footer. Now the header
+     reads whichever section is actually under its 70px band, with explicit
+     overrides: the black CTA wordmark under the header, and the black
+     footer, both force white header text ('dark' mode). */
   var headLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a'));
   function setHeader(mode) { document.body.setAttribute('data-header', mode); }
   function setCurrent(id) {
     headLinks.forEach(function (a) { a.classList.toggle('current', a.dataset.nav === id); });
   }
-  if (hasGsap && window.ScrollTrigger && !reduced) {
-    document.querySelectorAll('[data-header]').forEach(function (sec) {
-      ScrollTrigger.create({
-        trigger: sec, start: 'top 70px', end: 'bottom 70px',
-        onToggle: function (self) { if (self.isActive) setHeader(sec.dataset.header); }
-      });
+  var ctaWord = document.querySelector('.cta-word');
+  var footEl = document.querySelector('.foot');
+  var headerSections = Array.prototype.slice.call(document.querySelectorAll('[data-header]'))
+    .filter(function (el) { return el !== document.body; });
+  function updateHeader() {
+    var y = 35; /* mid-height of the 70px fixed header */
+    var mode = null;
+    headerSections.forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) mode = sec.dataset.header;
     });
+    if (ctaWord) {
+      var wr = ctaWord.getBoundingClientRect();
+      if (wr.top < 70 && wr.bottom > 0) mode = 'dark'; /* black glyphs would eat black nav text */
+    }
+    if (footEl) {
+      var fr = footEl.getBoundingClientRect();
+      if (fr.top <= y && fr.bottom >= y) mode = 'dark'; /* black footer: white header, always */
+    }
+    if (mode) setHeader(mode);
+  }
+  var headTicking = false;
+  function onScrollHeader() {
+    if (headTicking) return;
+    headTicking = true;
+    requestAnimationFrame(function () { updateHeader(); headTicking = false; });
+  }
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  window.addEventListener('resize', onScrollHeader);
+  if (hasGsap && window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', updateHeader);
+  updateHeader();
+  if (hasGsap && window.ScrollTrigger && !reduced) {
     ['cases', 'services', 'process', 'pricing'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
@@ -164,6 +222,15 @@
       track.classList.toggle('dragging', on);
       hold.textContent = on ? 'PANNING' : 'CLICK & HOLD';
     }
+    /* CLICK & HOLD follows the cursor, offset +28px down-right so it never
+       sits centred on heading text (it used to sit fixed at the centre and
+       covered "INDIA." in the Pricing heading). z-index 3 keeps it below
+       the fixed header (z-index 105). Rests at 50%/70% until first move. */
+    sec.addEventListener('pointermove', function (e) {
+      var r = sec.getBoundingClientRect();
+      hold.style.left = (e.clientX - r.left + 28) + 'px';
+      hold.style.top = (e.clientY - r.top + 28) + 'px';
+    });
     hold.addEventListener('pointerdown', function (e) {
       startX = e.clientX; startDrag = drag; enableDrag(true); hold.setPointerCapture(e.pointerId);
     });

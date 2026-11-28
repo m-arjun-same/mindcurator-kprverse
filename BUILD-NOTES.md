@@ -76,3 +76,29 @@ for future use. No KPRVerse image / GLB / font / JS used — nothing from
 - Loader is 2.6s (reference ~10s) — deliberate, for usability.
 - Audio toggle is decorative (no audio shipped); loader says "AUDIO OFF" as in the
   reference.
+
+## Fix round v2 (live probe ?v=live1, 1919px) — CSS/JS ?v=2
+- Cases heading: was one run-on line — the scramble rewrote textContent, which
+  drops <br>s. Now 3 block line spans ("SELECTED /", "CASE STUDIES /",
+  "BUILT IN OUR OWN CODE") + aria-label with the exact string.
+- Header: per-section ScrollTrigger toggles replaced by geometry — updateHeader()
+  reads whichever section is under the 70px header band on scroll/resize/refresh.
+  Root causes found: pinned panoramas' triggers fired in the wrong order against
+  the pin (black on dark photos); the footer's top can never reach the old
+  'top 70px' start line at max scroll, so its trigger never fired and black nav
+  vanished on the black footer. Explicit overrides force white header text when
+  the black CTA wordmark is under the header and over the black footer.
+- HUD "//INITIALIZING STUDIO... [47%]" (in the 002 peach section) was hard-coded;
+  now a real counter 00→100 over 2s on entering view, holds at 100%.
+- Numbering now continuous: 001 Studio, 002 peach, 003 mountain, 004 Cases
+  ("00 / SELECTED WORK" kept as sub-label). Panoramas keep their own 001/002/003
+  series (matches KPR's Keep/Factions/World restart).
+- Drawer email: word-break:break-all removed; breaks only at <wbr> points
+  (@ and .), smaller size, wider drawer side column. Footer email same <wbr>.
+- CLICK & HOLD: was fixed at section centre covering "INDIA." — now follows the
+  cursor at +28px offset, shrunk 110→88px, rests at 50%/70%; z-index 3, below
+  the fixed header (105).
+- Verified by jsdom smoke (/tmp/mc-fix-test/test.js): 49 PASS, 0 FAIL, incl. a
+  stubbed runtime run (drawer open/close, HUD to 100, header light→dark over
+  wordmark/footer, follower +28px). Live-scroll behaviour still needs a real
+  browser probe — jsdom has no layout.
