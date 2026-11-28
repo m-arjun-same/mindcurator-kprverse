@@ -21,7 +21,7 @@
   }
   if (loader) {
     if (RM) {
-      loaderPct.textContent = '►► LOADING - 100%';
+      loaderPct.textContent = 'LOADING - 100%';
       loaderBar.style.width = '100%';
       loaderDone();
     } else {
@@ -29,7 +29,7 @@
       (function tick(t) {
         var p = Math.min(1, (t - t0) / DUR);
         var n = Math.round(p * 100);
-        loaderPct.textContent = '►► LOADING - ' + String(n).padStart(2, '0') + '%';
+        loaderPct.textContent = 'LOADING - ' + String(n).padStart(2, '0') + '%';
         loaderBar.style.width = (p * 100).toFixed(1) + '%';
         if (p < 1) requestAnimationFrame(tick); else loaderDone();
       })(t0);
@@ -178,6 +178,17 @@
     return 'polygon(' + pts.join(',') + ')';
   }
   var WAVY_IN = wavy(8, 14, 1.5), WAVY_FULL = wavy(0, 0, 0.8);
+  /* ring: visible from the moment the pano is in view (no hover needed),
+     stays at viewport centre, hidden over text; drag still works */
+  if ('IntersectionObserver' in window) {
+    var ringObs = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var r = $('.pano-ring', en.target);
+        if (r) r.classList.toggle('inview', en.isIntersecting);
+      });
+    }, { threshold: 0.4 });
+    $$('.pano').forEach(function (p) { ringObs.observe(p); });
+  }
   $$('.pano').forEach(function (pano) {
     var mask = $('.pano-mask', pano);
     var img = $('.pano-img', pano);
