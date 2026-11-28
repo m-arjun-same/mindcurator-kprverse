@@ -145,3 +145,17 @@ in v2's geometry.
 - pano-process.webp not visually inspected.
 - Loader is ~2.2s (reference ~10s) — deliberate, for usability.
 - Audio toggle / "CLICK TO ENABLE SOUND" is decorative (no audio shipped).
+
+## Fix round v5 (0368e49, ?v=5, 2026-11-28 ~20:30 IST) — probe 19:53–20:03 IST, 10 diffs
+All 10 probe diffs patched (not rewritten). 68/68 jsdom PASS (/tmp/mc-v5-test/test.js), live verified serving v5.
+- Footer: cols 340/500/480/324, headings 56px above top-aligned links, BOOK A CALL under heading, wordmark 230px font × scaleY(2.8) ≈ 465px tall in 600px box (ref 665px — 11-letter word can't reach 665px at full width in Orbitron; partial), legal bar EN / PRIVACY / TERMS / LEGAL / © below wordmark.
+- 004: grid placement was the bug (auto-placement put headline in col 2, prose in row 2) — now headline col1/row2 52px left, prose col3, label col2. Fan: 10 cards (5 posters + 5 stats, dupes removed), flat static arc, no rotation/scrub, markers y368/y912.
+- 002/003: split into two separate 100vh screens, same peach image; 002 headline 62px top-left, HUD 6 lines left:1395, coords left:1395 top:655 + "20+ SITES" far right; 003 headline 58px left:685 top:160.
+- Panos: wavy clip-path (25-pt polygon, JS-generated) with entry tween top-bottom→top-top (full-bleed at pin start) + exit tween; ring CSS-centred (50%, 50%+11px), label BELOW ring; chips row REMOVED per probe (services/process/pricing detail copy is gone from panos — subscription wording restored as footer console line "MONTHLY SUBSCRIPTION — QUOTED PER CLIENT"; services/steps/pricing detail now only in pano headlines + footer console).
+- CTA: wordmark 220px × scaleY(1.35) ≈ 214px tall (ref 250px — same word-length limit; partial), cards at ref coords overlapping only lower letters, question shortened to 2 lines, links clear of it.
+- Header root cause found: `$$('[data-theme]')` matched the fixed header ITSELF first (data-theme="dark" in markup) so it never flipped — now `section[data-theme], footer[data-theme]`. Light pill now ink-bg/white-text (was transparent = invisible). Rail crosshair 45×80.
+- Loader: line 1040px y505, "►► LOADING - NN%" under line start, URL right-aligned to line end, sound ring 50px centre (960,775).
+- Interlude: dark IMAGE panel (hero-painted + shade, wavy clip) 805px, thin 80×260 crystal shard right, giant "20+" glyphs bottom-left; collection intro: 3 stacked glyphs, portrait 835×810 at y125–935, right col crystal panel + "■ WINDOWS TO THE SOUL".
+- Hero: 01W/02P/03R labels + SCROLL ⌄, uniform 165px lines (tops 435/600/765).
+- 001: headline 56px (fits 1140px, no clip), label y122, body 3 lines, play Ø75 bottom:45, caption top-left "TRAILER V.004". Trusted-by kept as one mono line per brief (probe called it "extra ticker" — kept deliberately).
+- Still open / needs live probe: GSAP scrub paths (wavy entry/exit, pano zoom, story zoom) code-reviewed only; mobile 390px unverified; CTA/footer wordmark heights partial (word-length limit, see above).
