@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/hero-painted.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="main.css?v=4">
+<link rel="stylesheet" href="main.css?v=5">
 </head>
 <body>
 
@@ -41,9 +41,9 @@
 <!-- LEFT RAIL -->
 <aside class="rail" id="rail" aria-hidden="true">
   <button class="rail-burger" id="railBurger" type="button" aria-label="Open menu"><span></span><span></span></button>
-  <svg class="rail-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-    <path d="M15 2v26M2 15h26" stroke="currentColor" stroke-width="1.2"/>
-    <circle cx="15" cy="15" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+  <svg class="rail-mark" viewBox="0 0 45 80" fill="none" aria-hidden="true">
+    <path d="M22.5 2v76M2 40h41" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="22.5" cy="40" r="4" stroke="currentColor" stroke-width="1.2"/>
   </svg>
   <div class="rail-dots"><i></i><i></i><i></i></div>
 </aside>
@@ -68,9 +68,9 @@
   </div>
   <div class="drawer-strip">
     <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
-    <svg class="drawer-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-      <path d="M15 2v26M2 15h26" stroke="currentColor" stroke-width="1.2"/>
-      <circle cx="15" cy="15" r="3.2" stroke="currentColor" stroke-width="1.2"/>
+    <svg class="drawer-mark" viewBox="0 0 45 80" fill="none" aria-hidden="true">
+      <path d="M22.5 2v76M2 40h41" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="22.5" cy="40" r="4" stroke="currentColor" stroke-width="1.2"/>
     </svg>
     <div class="rail-dots"><i></i><i></i><i></i></div>
   </div>
@@ -88,6 +88,10 @@
       <span class="hero-line l2 scr" data-final="PEOPLE">PEOPLE</span>
       <span class="hero-line l3 scr" data-final="REMEMBER.">REMEMBER.</span>
     </h1>
+    <span class="hero-tag t1 mono">01W</span>
+    <span class="hero-tag t2 mono">02P</span>
+    <span class="hero-tag t3 mono">03R</span>
+    <p class="hero-scroll mono">SCROLL <span aria-hidden="true">&#8964;</span></p>
   </section>
 
   <!-- 001 STUDIO -->
@@ -102,70 +106,78 @@
     <figure class="card-001c">
       <video id="trailerVideo" src="assets/cafe.mp4" poster="assets/cafe-poster.jpg" muted loop playsinline preload="metadata" aria-label="Café Breizh showreel film"></video>
       <button class="play-btn" id="trailerPlay" type="button" aria-label="Play showreel"><span aria-hidden="true">▶</span></button>
-      <figcaption class="mono">02 ■ SHOWREEL — CAFÉ BREIZH</figcaption>
+      <figcaption class="mono">TRAILER V.004</figcaption>
     </figure>
-    <p class="s001-body">With over 20 websites shipped, we help brands grow — design that turns visitors into customers.</p>
+    <p class="s001-body">With 20+ sites shipped, design turns visitors into customers.</p>
     <p class="s001-trust mono">TRUSTED BY — CAFÉ BREIZH · CITYPAWS · MAGUVA · MALGUDI · MAYURI · PARADISE · SHASHICLICKS · VELMARA</p>
   </section>
 
-  <!-- 002 + 003 — ONE PEACH PANORAMA -->
-  <section class="story-pano" id="storyPano" data-theme="dark">
-    <div class="story-pin">
-      <img class="story-img" src="assets/peach-panorama.webp" alt="Painted peach mountain cloud sea with a floating city silhouette">
-      <div class="story-shade" aria-hidden="true"></div>
-      <div class="story-hud mono" aria-hidden="false">
-        <p>//INITIALIZING STUDIO... [<span id="hudNum">00</span>%]</p>
-        <p>PROJECTS_SHIPPED 20+&nbsp;&nbsp;CITIES_SERVED 5&nbsp;&nbsp;COUNTRIES 2</p>
-      </div>
-      <div class="story-geo mono">
-        <p>17.3850° N, 78.4867° E</p>
-        <p>20+ SITES</p>
-      </div>
-      <div class="story-002">
-        <p class="sec-label mono light">002 ■</p>
-        <h2 class="h-mid" aria-label="Making good brands great with design.">
-          <span class="h-line scr" data-final="MAKING GOOD">MAKING GOOD</span>
-          <span class="h-line scr" data-final="BRANDS GREAT">BRANDS GREAT</span>
-          <span class="h-line scr" data-final="WITH DESIGN">WITH DESIGN</span>
-        </h2>
-      </div>
-      <div class="story-003">
-        <p class="sec-label mono light">003 ■</p>
-        <h2 class="h-mid" aria-label="The difference between good and great is in the website.">
-          <span class="h-line scr" data-final="THE DIFFERENCE">THE DIFFERENCE</span>
-          <span class="h-line scr" data-final="BETWEEN GOOD AND">BETWEEN GOOD AND</span>
-          <span class="h-line scr" data-final="GREAT IS IN THE">GREAT IS IN THE</span>
-          <span class="h-line scr" data-final="WEBSITE.">WEBSITE.</span>
-        </h2>
-      </div>
+  <!-- 002 — PEACH PANORAMA, SCREEN ONE -->
+  <section class="story-sec" id="story002" data-theme="dark">
+    <img class="story-img" src="assets/peach-panorama.webp" alt="Painted peach mountain cloud sea with a floating city silhouette">
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-hud mono">
+      <p>//INITIALIZING STUDIO... [<span id="hudNum">00</span>%]</p>
+      <p>PROJECTS_SHIPPED 20+</p>
+      <p>CITIES_SERVED 5</p>
+      <p>COUNTRIES 2</p>
+      <p>100% OWN CODE</p>
+      <p>HYDERABAD — INDIA</p>
+    </div>
+    <div class="story-geo mono">
+      <p>17.3850&deg; N</p>
+      <p>78.4867&deg; E</p>
+    </div>
+    <p class="story-geo-r mono">20+ SITES</p>
+    <div class="story-002">
+      <p class="sec-label mono light">002 &#9632;</p>
+      <h2 class="h-mid" aria-label="Making good brands great with design.">
+        <span class="h-line scr" data-final="MAKING GOOD">MAKING GOOD</span>
+        <span class="h-line scr" data-final="BRANDS GREAT">BRANDS GREAT</span>
+        <span class="h-line scr" data-final="WITH DESIGN">WITH DESIGN</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- 003 — SAME PEACH PANORAMA, SCREEN TWO -->
+  <section class="story-sec" id="story003" data-theme="dark">
+    <img class="story-img" src="assets/peach-panorama.webp" alt="Painted peach mountain cloud sea with a floating city silhouette">
+    <div class="story-shade" aria-hidden="true"></div>
+    <div class="story-003">
+      <p class="sec-label mono light">003 &#9632;</p>
+      <h2 class="h-mid" aria-label="The difference between good and great is in the website.">
+        <span class="h-line scr" data-final="THE DIFFERENCE">THE DIFFERENCE</span>
+        <span class="h-line scr" data-final="BETWEEN GOOD AND">BETWEEN GOOD AND</span>
+        <span class="h-line scr" data-final="GREAT IS IN THE">GREAT IS IN THE</span>
+        <span class="h-line scr" data-final="WEBSITE.">WEBSITE.</span>
+      </h2>
     </div>
   </section>
 
   <!-- INTERLUDE -->
   <section class="interlude" id="interlude" data-theme="light">
     <div class="shard-wrap">
+      <div class="shard-glyphs" aria-hidden="true">20+</div>
       <div class="shard" aria-hidden="true">
+        <img src="assets/hero-painted.webp" alt="">
+        <span class="shard-shade" aria-hidden="true"></span>
         <svg class="shard-mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
           <path d="M15 2v26M2 15h26" stroke="currentColor" stroke-width="1"/>
           <circle cx="15" cy="15" r="3.2" stroke="currentColor" stroke-width="1"/>
         </svg>
       </div>
-      <div class="crystal-panel" aria-hidden="true">
-        <span class="ruler"></span><span class="ruler"></span><span class="ruler"></span>
-        <p class="mono">CRYSTAL / 001</p>
-      </div>
+      <div class="crystal-shard" aria-hidden="true"></div>
     </div>
     <div class="intro-grid">
-      <div class="intro-glyphs" aria-hidden="true">20+</div>
+      <div class="intro-glyphs" aria-hidden="true"><span>2</span><span>0</span><span>+</span></div>
       <figure class="intro-portrait"><img src="assets/interlude-portrait.webp" alt="Painted lavender portrait of a young woman holding a pink crystal"></figure>
       <div class="intro-side">
         <div class="intro-cell">
-          <p class="mono">■ OUR CRAFT</p>
-          <img src="assets/chip2.jpg" alt="Craft detail">
-          <span class="ruler-h" aria-hidden="true"></span>
+          <p class="mono">&#9632; OUR CRAFT</p>
+          <div class="mini-crystal" aria-hidden="true"></div>
         </div>
         <div class="intro-cell">
-          <p class="mono">■ THE WORK</p>
+          <p class="mono">&#9632; WINDOWS TO THE SOUL</p>
           <img class="intro-close" src="assets/chip3.jpg" alt="Work close-up">
         </div>
       </div>
@@ -196,9 +208,6 @@
         <a class="fan-card" role="listitem" href="https://m-arjun-same.github.io/citypaws-grooming/" target="_blank" rel="noreferrer" aria-label="CityPaws Grooming case study"><img src="assets/hero-dog.webp" alt=""></a>
         <a class="fan-card" role="listitem" href="https://m-arjun-same.github.io/malgudi-coffee-house/" target="_blank" rel="noreferrer" aria-label="Malgudi Coffee House case study"><img src="assets/chip1.jpg" alt=""></a>
         <a class="fan-card" role="listitem" href="https://m-arjun-same.github.io/mayuri-footwears/" target="_blank" rel="noreferrer" aria-label="Mayuri Footwears case study"><img src="assets/chip2.jpg" alt=""></a>
-        <a class="fan-card" role="listitem" href="https://m-arjun-same.github.io/cafe-breizh/" target="_blank" rel="noreferrer" aria-label="Café Breizh case study"><img src="assets/chip3.jpg" alt=""></a>
-        <a class="fan-card" role="listitem" href="#cases" aria-label="MindCurator Studio portrait"><img src="assets/interlude-portrait.webp" alt=""></a>
-        <a class="fan-card" role="listitem" href="#hero" aria-label="MindCurator Studio hero"><img src="assets/hero-painted.webp" alt=""></a>
       </div>
       <p class="fan-arrow mono" aria-hidden="true">▲</p>
     </div>
@@ -216,13 +225,6 @@
           <span class="h-line scr" data-final="SERVICES AIMS">SERVICES AIMS</span>
           <span class="h-line scr" data-final="AT GROWTH.">AT GROWTH.</span>
         </h2>
-        <div class="pano-chips mono" data-chips="services">
-          <span class="chip">01 / WEBSITE DESIGN — FULL BUSINESS WEBSITES THAT FEEL LIKE EXPERIENCES, NOT PAGES</span>
-          <span class="chip">02 / ONLINE STORES — CATALOGUES, CARTS AND WHATSAPP CHECKOUT THAT ACTUALLY SELL</span>
-          <span class="chip">03 / 3D &amp; MOTION — REAL 3D MODELS, SCROLL JOURNEYS AND FILM INSIDE THE PAGE</span>
-          <span class="chip">04 / BRAND IDENTITY — ONE VISUAL WORLD PER BUSINESS, NEVER A REPEATED SKIN</span>
-          <span class="chip">05 / CARE &amp; GROWTH — HOSTING, UPDATES AND THE NEXT VERSION, HANDLED BY THE STUDIO</span>
-        </div>
         <div class="pano-ring" aria-hidden="true"><span class="ring-txt mono">CLICK &amp; HOLD</span><span class="ring-cross"></span></div>
       </div>
     </div>
@@ -240,15 +242,6 @@
           <span class="h-line scr" data-final="HANDOVER, IN">HANDOVER, IN</span>
           <span class="h-line scr" data-final="SEVEN STEPS.">SEVEN STEPS.</span>
         </h2>
-        <div class="pano-chips mono" data-chips="process">
-          <span class="chip">01 / UNDERSTAND — YOUR BUSINESS, CUSTOMERS, WHAT THE SITE MUST DO</span>
-          <span class="chip">02 / FREE SAMPLE FIRST — TWO MOBILE-FIRST UIS TO CHOOSE FROM; YOU SEE IT BEFORE PAYING ANYTHING</span>
-          <span class="chip">03 / AGREEMENT — SCOPE, PRICE, TIMELINE IN WRITING</span>
-          <span class="chip">04 / BUILD — FAST, RESPONSIVE, CHECKED ON PHONE + DESKTOP</span>
-          <span class="chip">05 / YOUR APPROVAL — 2 REVISION ROUNDS INCLUDED; FURTHER CHANGES PRICED IN WRITING FIRST</span>
-          <span class="chip">06 / INVOICE + GO-LIVE — INVOICE DUE ON RECEIPT, BEFORE GO-LIVE</span>
-          <span class="chip">07 / HANDOVER — FILES, ACCESS, DOMAIN IN YOUR NAME. YOU OWN YOUR SITE</span>
-        </div>
         <div class="pano-ring" aria-hidden="true"><span class="ring-txt mono">CLICK &amp; HOLD</span><span class="ring-cross"></span></div>
       </div>
     </div>
@@ -264,16 +257,8 @@
         <h2 class="pano-head" aria-label="Starts at 10,000 rupees in India. 249 dollars abroad.">
           <span class="h-line scr" data-final="STARTS AT ₹10,000 IN INDIA.">STARTS AT ₹10,000 IN INDIA.</span>
           <span class="h-line scr" data-final="$249 ABROAD.">$249 ABROAD.</span>
-          <span class="h-line scr dim" data-final="QUOTED IN WRITING, BEFORE WORK STARTS.">QUOTED IN WRITING, BEFORE WORK STARTS.</span>
+          <span class="h-line scr" data-final="QUOTED IN WRITING, BEFORE WORK STARTS.">QUOTED IN WRITING, BEFORE WORK STARTS.</span>
         </h2>
-        <div class="pano-chips mono" data-chips="pricing">
-          <span class="chip">INDIA — FROM ₹10,000 BASIC CHARGE; BIGGER WORK QUOTED ABOVE IT, IN WRITING, BEFORE WORK STARTS</span>
-          <span class="chip">FOREIGN — FROM $249, INCREASES DEPENDING ON THE WEBSITE</span>
-          <span class="chip">BUDGET FIRST — WE ASK YOUR RANGE, THEN SUGGEST THE RIGHT PLAN FOR THAT RANGE</span>
-          <span class="chip">NOTHING UPFRONT — PAY ONLY IF YOU LOVE THE SAMPLE. NO HIDDEN CHARGES</span>
-          <span class="chip">PAYMENTS — INDIA: UPI / BANK TRANSFER · FOREIGN: WISE PRIMARY, PAYPAL BACKUP</span>
-          <span class="chip">SUBSCRIPTION — AFTER GO-LIVE · MONTHLY PLAN, AMOUNT QUOTED PER CLIENT · EDITS, MAINTENANCE, SEO, HOSTING, DOMAIN MANAGEMENT · DOMAIN IN YOUR BUSINESS NAME; DOMAIN COST SEPARATE</span>
-        </div>
         <div class="pano-ring" aria-hidden="true"><span class="ring-txt mono">CLICK &amp; HOLD</span><span class="ring-cross"></span></div>
       </div>
     </div>
@@ -286,7 +271,7 @@
     <figure class="cta-card c2"><img src="assets/citypaws-stat.webp" alt="CityPaws Grooming"></figure>
     <figure class="cta-card c3"><img src="assets/maguva-stat.jpg" alt="Maguva"></figure>
     <p class="cta-chat mono">■ LET'S CHAT</p>
-    <p class="cta-q">We curate your business into a website people remember — designed, built and shipped by one studio, in our own code.</p>
+    <p class="cta-q">We curate your business into a website people remember — designed and built in our own code.</p>
     <p class="cta-links mono"><a href="mailto:themindcuratorstudio@gmail.com">BOOK A CALL →</a><a href="https://wa.me/919398359538" target="_blank" rel="noreferrer">WHATSAPP →</a></p>
   </section>
 
@@ -297,7 +282,7 @@
   <div class="foot-cols">
     <div class="foot-col">
       <p class="foot-h mono">STUDIO</p>
-      <p class="foot-console mono">// 20+ WEBSITES SHIPPED<br>// 5 CITIES SERVED<br>// 2 COUNTRIES<br>// YOU OWN YOUR SITE</p>
+      <p class="foot-console mono">// 20+ WEBSITES SHIPPED<br>// 5 CITIES SERVED<br>// 2 COUNTRIES<br>// YOU OWN YOUR SITE<br>// MONTHLY SUBSCRIPTION — QUOTED PER CLIENT</p>
     </div>
     <div class="foot-col">
       <p class="foot-h mono">DISCOVER MORE</p>
@@ -319,19 +304,24 @@
     </div>
     <div class="foot-col">
       <p class="foot-h mono">MORE DETAILS</p>
-      <p class="foot-contact mono">CONTACT US AT<br><a href="mailto:themindcuratorstudio@gmail.com">themindcuratorstudio<wbr>@<wbr>gmail.com</a><br>WHATSAPP +91 93983 59538</p>
       <a class="foot-btn mono" href="mailto:themindcuratorstudio@gmail.com">BOOK A CALL</a>
+      <p class="foot-contact mono">CONTACT US AT<br><a href="mailto:themindcuratorstudio@gmail.com">themindcuratorstudio<wbr>@<wbr>gmail.com</a><br>WHATSAPP +91 93983 59538</p>
     </div>
   </div>
-  <p class="foot-word" aria-hidden="true">MINDCURATOR</p>
+  <p class="foot-word" aria-hidden="true"><span>MINDCURATOR</span></p>
   <div class="foot-bar mono">
     <span>EN</span>
+    <nav class="foot-legal" aria-label="Legal">
+      <a href="#foot">PRIVACY POLICY</a>
+      <a href="#foot">TERMS OF SERVICE</a>
+      <a href="#foot">LEGAL LICENSE</a>
+    </nav>
     <span>© 2026 MINDCURATOR STUDIO · HYDERABAD</span>
   </div>
 </footer>
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>

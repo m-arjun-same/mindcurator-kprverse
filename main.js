@@ -21,7 +21,7 @@
   }
   if (loader) {
     if (RM) {
-      loaderPct.textContent = 'LOADING - 100%';
+      loaderPct.textContent = '►► LOADING - 100%';
       loaderBar.style.width = '100%';
       loaderDone();
     } else {
@@ -29,7 +29,7 @@
       (function tick(t) {
         var p = Math.min(1, (t - t0) / DUR);
         var n = Math.round(p * 100);
-        loaderPct.textContent = 'LOADING - ' + String(n).padStart(2, '0') + '%';
+        loaderPct.textContent = '►► LOADING - ' + String(n).padStart(2, '0') + '%';
         loaderBar.style.width = (p * 100).toFixed(1) + '%';
         if (p < 1) requestAnimationFrame(tick); else loaderDone();
       })(t0);
@@ -75,7 +75,7 @@
 
   /* ---------- HEADER INVERSION (geometry — no wordmark override) ---------- */
   var head = $('#siteHead'), rail = $('#rail');
-  var themed = $$('[data-theme]');
+  var themed = $$('section[data-theme], footer[data-theme]'); /* NOT the fixed header: it matched its own dark theme first and never flipped */
   var lastTheme = 'dark';
   function updateHeader() {
     var y = 40, theme = lastTheme;
@@ -137,59 +137,51 @@
     var ho = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { runHud(); ho.disconnect(); } });
     }, { threshold: 0.3 });
-    var sp = $('#storyPano');
+    var sp = $('#story002');
     if (sp) ho.observe(sp);
   }
 
-  /* ---------- 002/003 CROSSFADE (one peach panorama) ---------- */
-  var story002 = $('.story-002'), story003 = $('.story-003'), storyImg = $('.story-img');
-  function storyScrub(p) {
-    var a = Math.max(0, Math.min(1, (p - 0.32) / 0.22)); /* 002 out */
-    var b = Math.max(0, Math.min(1, (p - 0.45) / 0.22)); /* 003 in  */
-    if (story002) { story002.style.opacity = (1 - a).toFixed(2); story002.style.transform = 'translateY(' + (-a * 40) + 'px)'; }
-    if (story003) { story003.style.opacity = b.toFixed(2); story003.style.transform = 'translateY(' + ((1 - b) * 40) + 'px)'; }
-    if (storyImg) storyImg.style.transform = 'scale(' + (1.08 - p * 0.08).toFixed(3) + ')';
-  }
+  /* ---------- 002/003 — two separate screens, slow zoom each ---------- */
   if (hasGSAP && !RM) {
-    gsap.to({}, {
-      scrollTrigger: { trigger: '#storyPano', start: 'top top', end: 'bottom bottom', scrub: true,
-        onUpdate: function (self) { storyScrub(self.progress); } }
+    $$('.story-sec').forEach(function (sec) {
+      var img = $('.story-img', sec);
+      if (!img) return;
+      gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none',
+        scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-  } else { storyScrub(0); if (story003) story003.style.opacity = '1'; }
+  }
 
-  /* ---------- 004 FAN (image-only arc, folds shut) ---------- */
+  /* ---------- 004 FAN (flat arc, 10 cards, no rotation, no duplication) ---------- */
   var fan = $('#fan');
   var fanCards = fan ? $$('.fan-card', fan) : [];
-  function layoutFan(fold, rot) {
+  (function layoutFan() {
     var n = fanCards.length, mid = (n - 1) / 2;
     fanCards.forEach(function (card, i) {
       var d = i - mid;
-      var x = d * 108 * (1 - fold);
-      var y = Math.pow(Math.abs(d), 2) * 6 * (1 - fold * 0.6);
-      var a = d * 4 * (1 - fold) + rot;
-      var s = 1 - Math.abs(d) * 0.055 + fold * 0.03;
-      var o = 1 - Math.abs(d) * 0.07;
-      card.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + a.toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+      var x = d * 145;
+      var y = Math.pow(Math.abs(d), 2) * 7;
+      var sc = 1 - Math.abs(d) * 0.035;
+      var o = 1 - Math.abs(d) * 0.04;
+      card.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
       card.style.opacity = o.toFixed(2);
       card.style.zIndex = String(20 - Math.abs(d));
     });
-  }
-  layoutFan(0, 0);
-  if (hasGSAP && !RM) {
-    gsap.to({}, {
-      scrollTrigger: { trigger: '#fanBand', start: 'top bottom', end: 'bottom top', scrub: true,
-        onUpdate: function (self) { var p = self.progress; layoutFan(p * 0.85, (p - 0.5) * 12); } }
-    });
-  }
+  })();
 
   /* ---------- PANORAMAS ---------- */
-  var MASK_START = 'inset(14% 8% 14% 8% round 120px)';
-  var MASK_END = 'inset(0% 0% 0% 0% round 0px)';
+  function wavy(inx, iny, amp) {
+    var pts = [], n = 6, i, t;
+    for (i = 0; i <= n; i++) { t = i / n; pts.push((inx + t * (100 - 2 * inx)).toFixed(2) + '% ' + (iny + Math.sin(t * Math.PI * 2) * amp).toFixed(2) + '%'); }
+    for (i = 1; i <= n; i++) { t = i / n; pts.push((100 - inx + Math.sin(t * Math.PI * 2) * amp).toFixed(2) + '% ' + (iny + t * (100 - 2 * iny)).toFixed(2) + '%'); }
+    for (i = 1; i <= n; i++) { t = i / n; pts.push((100 - inx - t * (100 - 2 * inx)).toFixed(2) + '% ' + (100 - iny + Math.sin(t * Math.PI * 2) * amp).toFixed(2) + '%'); }
+    for (i = 1; i <= n; i++) { t = i / n; pts.push((inx + Math.sin(t * Math.PI * 2) * amp).toFixed(2) + '% ' + (100 - iny - t * (100 - 2 * iny)).toFixed(2) + '%'); }
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  var WAVY_IN = wavy(8, 14, 1.5), WAVY_FULL = wavy(0, 0, 0.8);
   $$('.pano').forEach(function (pano) {
     var mask = $('.pano-mask', pano);
     var img = $('.pano-img', pano);
     var ring = $('.pano-ring', pano);
-    var chips = $$('.chip', pano);
     var dragX = 0, dragging = false, dragStartX = 0, dragStartVal = 0, lastP = 0;
 
     function applyImg(p) {
@@ -198,31 +190,22 @@
       var pan = -p * 380 + dragX;
       img.style.transform = 'translate(calc(-50% + ' + pan.toFixed(0) + 'px), -50%) scale(' + zoom.toFixed(3) + ')';
     }
-    function applyChips(p) {
-      if (!chips.length) return;
-      var maxStart = Math.max(0, chips.length - 3);
-      var start = Math.min(maxStart, Math.floor(p * (maxStart + 1)));
-      chips.forEach(function (c, i) { c.classList.toggle('on', i >= start && i < start + 3); });
-    }
-    applyImg(0); applyChips(0);
+    applyImg(0);
 
     if (hasGSAP && !RM) {
-      gsap.fromTo(mask, { clipPath: MASK_START }, {
-        clipPath: MASK_END, ease: 'none',
-        scrollTrigger: { trigger: pano, start: 'top top', end: 'bottom bottom', scrub: true,
-          onUpdate: function (self) { applyImg(self.progress); applyChips(self.progress); } }
-      });
+      /* wavy entry: full-bleed by the time the section top reaches the viewport top */
+      gsap.fromTo(mask, { clipPath: WAVY_IN }, { clipPath: WAVY_FULL, ease: 'none',
+        scrollTrigger: { trigger: pano, start: 'top bottom', end: 'top top', scrub: true } });
+      /* wavy exit as the section leaves */
+      gsap.fromTo(mask, { clipPath: WAVY_FULL }, { clipPath: WAVY_IN, ease: 'none',
+        scrollTrigger: { trigger: pano, start: 'bottom bottom', end: 'bottom top', scrub: true } });
+      /* slow zoom + pan while pinned */
+      gsap.to({}, { scrollTrigger: { trigger: pano, start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: function (self) { applyImg(self.progress); } } });
     }
 
-    /* ring: follows pointer, contained in the pano, hidden over text */
-    function ringPos(e) {
-      var r = mask.getBoundingClientRect();
-      var x = Math.max(60, Math.min(r.width - 60, e.clientX - r.left + 28));
-      var y = Math.max(60, Math.min(r.height - 60, e.clientY - r.top + 28));
-      ring.style.left = x + 'px'; ring.style.top = y + 'px';
-    }
+    /* ring: stays at viewport centre, shows on hover, hidden over text */
     mask.addEventListener('pointermove', function (e) {
-      if (!dragging) ringPos(e);
       ring.classList.add('show');
       if (dragging) {
         dragX = Math.max(-200, Math.min(200, dragStartVal + (e.clientX - dragStartX)));
@@ -231,10 +214,10 @@
     });
     mask.addEventListener('pointerleave', function () { ring.classList.remove('show'); dragging = false; });
     mask.addEventListener('pointerdown', function (e) {
-      dragging = true; dragStartX = e.clientX; dragStartVal = dragX; ringPos(e);
+      dragging = true; dragStartX = e.clientX; dragStartVal = dragX;
     });
     window.addEventListener('pointerup', function () { dragging = false; });
-    $$('.pano-head, .pano-label, .pano-chips', pano).forEach(function (t) {
+    $$('.pano-head, .pano-label', pano).forEach(function (t) {
       t.addEventListener('pointerover', function () { ring.classList.add('hide-text'); });
       t.addEventListener('pointerout', function () { ring.classList.remove('hide-text'); });
     });
