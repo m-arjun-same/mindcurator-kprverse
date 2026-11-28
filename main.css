@@ -158,7 +158,7 @@ section{position:relative}
 .case-stats span{font-size:13px;line-height:1.5}
 
 /* ---------- panoramas ---------- */
-.pano{height:100vh;overflow:hidden;color:#fff;background:#111}
+.pano{height:100vh;overflow:hidden;color:#fff;background:#111;position:relative;isolation:isolate}
 .pano-bg{position:absolute;inset:0}
 .pano-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
 .pano-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,rgba(0,0,0,.6))}
@@ -173,7 +173,8 @@ section{position:relative}
 .pano-card p{font-size:16px;line-height:1.6;max-width:480px}
 .pano-num{font-family:var(--mono);font-size:13px;letter-spacing:.24em;color:var(--lime)}
 .pano-card--sub p{max-width:640px}
-.pano-hold{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:3;width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.18em;cursor:grab;backdrop-filter:blur(2px)}
+.pano-hold{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:3;width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.35);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.18em;cursor:grab;backdrop-filter:blur(2px);transition:opacity .18s ease}
+.pano-hold--hidden{opacity:0;pointer-events:none}
 .pano-hold:active{cursor:grabbing;background:var(--lime);color:#000;border-color:var(--lime)}
 
 /* ---------- final CTA ---------- */

@@ -111,29 +111,29 @@
      footer's top can never reach the old 'top 70px' start line at max
      scroll (footer bottom sits at the document end), so its trigger never
      fired and black nav text vanished on the black footer. Now the header
-     reads whichever section is actually under its 70px band, with explicit
-     overrides: the black CTA wordmark under the header, and the black
-     footer, both force white header text ('dark' mode). */
+     reads whichever section is actually under its 70px band (sampled at
+     y=35, where the nav text sits), with one explicit override: the black
+     footer forces white header text ('dark' mode). The CTA is a LIGHT
+     section, so its own data-header="light" (black header) governs the
+     whole CTA crossing — there is deliberately NO wordmark override:
+     round 1 forced the header WHITE while the black MINDCURATOR wordmark
+     was under the header, and white nav text vanished in the white gaps
+     between the black glyphs. Black header throughout the CTA. */
   var headLinks = Array.prototype.slice.call(document.querySelectorAll('.head-nav a'));
   function setHeader(mode) { document.body.setAttribute('data-header', mode); }
   function setCurrent(id) {
     headLinks.forEach(function (a) { a.classList.toggle('current', a.dataset.nav === id); });
   }
-  var ctaWord = document.querySelector('.cta-word');
   var footEl = document.querySelector('.foot');
   var headerSections = Array.prototype.slice.call(document.querySelectorAll('[data-header]'))
     .filter(function (el) { return el !== document.body; });
   function updateHeader() {
-    var y = 35; /* mid-height of the 70px fixed header */
+    var y = 35; /* mid-height of the 70px fixed header — where the nav text sits */
     var mode = null;
     headerSections.forEach(function (sec) {
       var r = sec.getBoundingClientRect();
       if (r.top <= y && r.bottom >= y) mode = sec.dataset.header;
     });
-    if (ctaWord) {
-      var wr = ctaWord.getBoundingClientRect();
-      if (wr.top < 70 && wr.bottom > 0) mode = 'dark'; /* black glyphs would eat black nav text */
-    }
     if (footEl) {
       var fr = footEl.getBoundingClientRect();
       if (fr.top <= y && fr.bottom >= y) mode = 'dark'; /* black footer: white header, always */
@@ -207,6 +207,15 @@
   }
 
   /* ---------- panoramas: scroll-pan + drag ---------- */
+  /* follower scroll guard: one sync fn per pano, run on scroll (rAF) */
+  var panoHoldSyncs = [];
+  var holdSyncTicking = false;
+  function syncPanoHolds() { panoHoldSyncs.forEach(function (fn) { fn(); }); }
+  window.addEventListener('scroll', function () {
+    if (holdSyncTicking) return;
+    holdSyncTicking = true;
+    requestAnimationFrame(function () { syncPanoHolds(); holdSyncTicking = false; });
+  }, { passive: true });
   document.querySelectorAll('.pano').forEach(function (sec) {
     var track = sec.querySelector('[data-pano]');
     var hold = sec.querySelector('.pano-hold');
@@ -222,14 +231,53 @@
       track.classList.toggle('dragging', on);
       hold.textContent = on ? 'PANNING' : 'CLICK & HOLD';
     }
-    /* CLICK & HOLD follows the cursor, offset +28px down-right so it never
-       sits centred on heading text (it used to sit fixed at the centre and
-       covered "INDIA." in the Pricing heading). z-index 3 keeps it below
-       the fixed header (z-index 105). Rests at 50%/70% until first move. */
-    sec.addEventListener('pointermove', function (e) {
+    /* CLICK & HOLD follower — contained, never viewport-fixed, never above
+       the header. (i) It is position:absolute inside its .pano, and .pano
+       has overflow:hidden + isolation:isolate, so it physically cannot
+       leave the pano box; its z-index (3) sits far below the fixed header
+       (105), so even at the pano's top edge the header paints over it.
+       Its position is clamped to the pano rect (44px = half its 88px
+       diameter). (ii) It hides whenever the cursor — or the follower's own
+       centre, which sits +28px down-right of the cursor — is over heading
+       or card text (.pano-head / .pano-card), and shows again over empty
+       photo. (iii) It also hides on pointerleave and whenever its pano
+       scrolls out of the viewport, so no stale follower can persist
+       across views (e.g. at the Cases boundary). Dragging keeps it
+       visible: it is the drag handle while panning. Rests at 50%/70%
+       until first move. */
+    function setHoldHidden(hidden) {
+      hold.classList.toggle('pano-hold--hidden', hidden);
+    }
+    function holdOverText(e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('.pano-card, .pano-head')) return true;
+      if (document.elementsFromPoint) {
+        var r = sec.getBoundingClientRect();
+        var hx = parseFloat(hold.style.left) || 0;
+        var hy = parseFloat(hold.style.top) || 0;
+        var els = document.elementsFromPoint(r.left + hx, r.top + hy) || [];
+        for (var i = 0; i < els.length; i++) {
+          if (els[i] === hold) continue;
+          return !!(els[i].closest && els[i].closest('.pano-card, .pano-head'));
+        }
+      }
+      return false;
+    }
+    function moveHold(e) {
       var r = sec.getBoundingClientRect();
-      hold.style.left = (e.clientX - r.left + 28) + 'px';
-      hold.style.top = (e.clientY - r.top + 28) + 'px';
+      var hx = Math.min(Math.max(e.clientX - r.left + 28, 44), Math.max(44, r.width - 44));
+      var hy = Math.min(Math.max(e.clientY - r.top + 28, 44), Math.max(44, r.height - 44));
+      hold.style.left = hx + 'px';
+      hold.style.top = hy + 'px';
+      if (!dragging) setHoldHidden(holdOverText(e));
+    }
+    sec.addEventListener('pointermove', moveHold);
+    sec.addEventListener('pointerenter', moveHold);
+    sec.addEventListener('pointerleave', function () { setHoldHidden(true); });
+    /* scroll guard: a follower whose pano has left the viewport hides */
+    panoHoldSyncs.push(function () {
+      var r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) setHoldHidden(true);
     });
     hold.addEventListener('pointerdown', function (e) {
       startX = e.clientX; startDrag = drag; enableDrag(true); hold.setPointerCapture(e.pointerId);
@@ -265,6 +313,7 @@
     window.addEventListener('resize', apply);
     apply();
   });
+  syncPanoHolds(); /* offscreen panos' followers start hidden */
 
   /* ---------- showreel play ---------- */
   var reel = document.querySelector('.card-showreel video');
