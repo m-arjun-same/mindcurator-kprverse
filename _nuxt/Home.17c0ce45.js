@@ -34,12 +34,12 @@ var e=Object.defineProperty,t=(t,s,i)=>(((t,s,i)=>{s in t?e(t,s,{enumerable:!0,c
 
         <div class="homeLanding__titleBlock">
           <h1 class="js-title  homeLanding__title keep">
-            <span class="sub">01W</span>
+            <span class="sub">01D</span>
             ${e.copy.keep}
             <span class="dot">.</span>
           </h1>
           <h1 class="js-title  homeLanding__title protect">
-            <span class="sub">02P</span>
+            <span class="sub">02C</span>
             ${e.copy.protect}
             <span class="dot">.</span>
           </h1>
@@ -678,7 +678,7 @@ var e=Object.defineProperty,t=(t,s,i)=>(((t,s,i)=>{s in t?e(t,s,{enumerable:!0,c
                   data-ui="tl"
                 >
                   <div class="homeLaunch__title">
-                    <h1 class="js-bigText  title"><span style="display:inline-block;transform:scaleY(1.5)">MINDCURATOR</span></h1>
+                    <h1 class="js-bigText  title"><span style="display:inline-block;transform:scaleY(1.5)">CLEAN N EASY</span></h1>
                   </div>
                   ${B("bottom","homeLaunch__line")}
                 </div>
